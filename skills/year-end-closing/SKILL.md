@@ -1,0 +1,28 @@
+---
+name: year-end-closing
+description: Chiude l'esercizio di un condominio in Stabilio - controlli di chiusura, spese senza criterio di ripartizione, rendiconto per voce, consuntivo con conguagli per condomino, situazione patrimoniale e archiviazione della gestione. Usala per "chiudi l'esercizio 2026", "prepara il consuntivo per l'assemblea", "perché non posso chiudere la gestione?".
+---
+
+# Chiusura dell'esercizio
+
+Chiudere una gestione ordinaria rende definitivo il consuntivo: i conguagli di ogni condomino passano all'esercizio successivo come saldi di apertura e si salva la fotografia della situazione patrimoniale. Va fatto dopo la fine dell'esercizio e con i conti in ordine.
+
+## Flusso
+
+1. **Controlli.** `get_closing_check` elenca cosa blocca la chiusura (✗), cosa va confermato con una motivazione (!) e cosa fare per ciascun punto. Mostralo all'utente così com'è e risolvi un punto alla volta.
+2. **Problemi frequenti:**
+   - spese senza criterio di ripartizione: `list_expenses_without_criterion`, poi `assign_expense_to_item` (collega la spesa a una voce del preventivo) o `set_expense_distribution_rule`;
+   - movimenti bancari senza riscontro, o differenza con la banca: skill `bank-reconciliation`;
+   - differenza di apertura del patrimonio: registra i debiti e crediti precedenti con `create_opening_item`.
+3. **Numeri per l'assemblea:**
+   - `get_financial_statement`: rendiconto per voce, preventivato contro speso;
+   - `get_consuntivo_report`: consuntivo completo con il conguaglio di ogni condomino e la situazione patrimoniale;
+   - `get_balance_sheet`: situazione patrimoniale a una data;
+   - `export_building_data`: link per scaricare questi prospetti in PDF o Excel.
+4. **Chiusura.** Quando `get_closing_check` non ha più blocchi e l'utente ha confermato i punti aperti, chiama `close_budget`. Chiedi il consenso esplicito e spiega che un ordinario chiuso si può riaprire (`reopen_budget`) solo finché l'assemblea non ha approvato il consuntivo, mentre uno straordinario chiuso non si riapre.
+
+## Regole
+
+- Non chiudere mai solo perché i controlli sono verdi: la decisione è dell'amministratore.
+- Il saldo di chiusura di `get_balances` resta provvisorio finché l'esercizio non è archiviato. Se mancano spese, un condomino risulta in credito anche se non lo è: segnalalo quando presenti i conguagli.
+- Per gli errori trovati dopo l'approvazione in assemblea non si riapre la gestione: si usano gli storni (`reverse_payment`, `reverse_expense_payment`) nella gestione in corso.

@@ -1,0 +1,17 @@
+{
+  "name": "stabilio",
+  "owner": {
+    "name": "Uranea S.r.l.",
+    "url": "https://stabilio.cloud"
+  },
+  "metadata": {
+    "description": "Il plugin ufficiale di Stabilio, il gestionale per amministratori di condominio."
+  },
+  "plugins": [
+    {
+      "name": "stabilio",
+      "source": "./",
+      "description": "Amministra i tuoi condomini con l'AI tramite il connettore di Stabilio."
+    }
+  ]
+}

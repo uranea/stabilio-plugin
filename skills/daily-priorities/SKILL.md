@@ -1,0 +1,23 @@
+---
+name: daily-priorities
+description: Prepara il quadro della giornata di un amministratore di condominio con Stabilio - scadenze, obblighi normativi, segnalazioni di guasto, sinistri, morosità e documenti arrivati - e propone in che ordine affrontarli. Usala per domande come "cosa devo fare oggi?", "cosa scade questa settimana?", "a che punto sono i miei condomini?".
+---
+
+# Le priorità di oggi
+
+## Flusso
+
+1. **Lista unica.** Parti sempre da `get_priority_items`. Copre tutti i condomini gestiti: casi in arrivo, avvisi, obblighi in scadenza, suggerimenti urgenti, import da confermare e spazio dei file quasi esaurito. Divide le voci in "da fare ora" (scadute o senza scadenza) e "prossimamente" (entro 30 giorni).
+2. **Approfondisci solo dove serve.** Per una voce specifica usa il tool dell'area:
+   - obblighi normativi (verifica ascensore, revisione caldaia, antincendio…): `list_obligations`, e `complete_obligation` quando l'utente dice che il controllo è stato fatto;
+   - segnalazioni di guasto: `list_tickets`, `get_ticket`, e `list_pending_ticket_emails` per le email ancora da assegnare;
+   - sinistri assicurativi: `list_claims`, `get_claim`;
+   - morosità: `list_delinquency_cases` con `metrics: true` per il quadro d'insieme;
+   - un solo condominio: `get_building_suggestions`.
+3. **Rispondi in modo operativo.** Raggruppa per urgenza, poi per condominio. Per ogni voce indica cosa fare e proponi il passo successivo ("vuoi che prepari il sollecito?", "segno come completata la verifica?").
+
+## Regole
+
+- Non eseguire azioni che modificano dati o inviano comunicazioni solo perché compaiono nella lista: proponile e aspetta la conferma.
+- Se un condominio importato è "da confermare", spiega che finché non viene confermato non riceve comunicazioni (promemoria, solleciti, avvisi) e proponi di controllarne il riepilogo con `get_danea_import_review`.
+- Per "chi ha fatto cosa" usa `get_activity_log` (un condominio) o `get_my_activity` (l'utente).

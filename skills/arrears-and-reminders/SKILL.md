@@ -1,0 +1,30 @@
+---
+name: arrears-and-reminders
+description: Gestisce i condòmini morosi in Stabilio - chi è in ritardo con le rate, solleciti di pagamento via email o PEC, pratiche di morosità con escalation, piani di rientro e coobbligati in solido. Usala per "chi non ha pagato?", "manda un sollecito", "concorda un piano di rientro", "passa la pratica al legale".
+---
+
+# Morosità e solleciti
+
+Stabilio apre da solo una pratica di morosità quando le rate restano scadute, e manda in automatico i promemoria secondo l'escalation configurata. Questa skill serve per le azioni manuali.
+
+## Vedere la situazione
+
+- Morosi di un condominio, con contatti e importo dovuto: `list_delinquent_tenants`.
+- Pratiche aperte (tutti i condomini o uno solo): `list_delinquency_cases`; con `metrics: true` il quadro d'insieme (totale in sofferenza, per anzianità e per condominio).
+- Dettaglio di una pratica (importi, interessi, comunicazioni già inviate, piano di rientro): `get_delinquency_case`.
+- Solleciti manuali già mandati per una rata: `get_reminder_history`.
+
+## Azioni
+
+- **Sollecito su una rata**: `send_payment_reminder`, con i dati presi da `list_delinquent_tenants`.
+- **Passo successivo dell'escalation** senza aspettare i giorni previsti: `transition_delinquency_case` con `escalate`. Anche questo è un invio al condomino.
+- **Coobbligati in solido** (acquirente e venditore di un subentro, usufruttuario e nudo proprietario): `remind_delinquency_co_debtor`.
+- **Piano di rientro** concordato: `create_delinquency_payment_plan`. Sospende l'escalation finché le rate del piano vengono pagate.
+- **Chiusura**: `transition_delinquency_case` con `resolve` (debito saldato) o `legal` (passa al legale, fuori dall'escalation automatica).
+- **Testi delle comunicazioni** del condominio: `list_communication_templates`, `upsert_communication_template`.
+
+## Regole
+
+- Ogni sollecito è un invio reale per email o PEC e non si può ritirare. Prima di inviare mostra destinatario, canale, rata e importo, e procedi solo con la conferma esplicita dell'amministratore. Per più condòmini, mostra l'elenco completo e chiedi una conferma per l'elenco.
+- Prima di sollecitare controlla che il versamento non sia già arrivato in banca e non ancora abbinato (skill `bank-reconciliation`): sollecitare chi ha già pagato è l'errore più costoso.
+- La PEC funziona solo se è configurata nelle impostazioni dell'amministratore: se il tool lo segnala, proponi l'email o spiega come configurarla.
