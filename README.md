@@ -34,6 +34,10 @@ Serve un account Stabilio da amministratore di condominio. Se non ne hai uno, re
 
 **Claude (web e desktop) e Cowork**: installa il plugin Stabilio dalla directory dei plugin. Al primo utilizzo il connettore Stabilio ti chiede di accedere con il tuo account.
 
+**ChatGPT e Codex**: installa il plugin Stabilio dalla directory dei plugin di OpenAI. Anche qui, al primo utilizzo, accedi con il tuo account Stabilio.
+
+Il plugin contiene due manifesti: `.claude-plugin/` per Claude e `.codex-plugin/` per ChatGPT e Codex, con le stesse skill e lo stesso connettore (`https://mcp.stabilio.cloud/mcp`). La configurazione del connettore per OpenAI, con l'autorizzazione OAuth, è in `.codex-mcp.json`.
+
 ## Come si usa
 
 Chiedi quello che ti serve in linguaggio naturale, per esempio:
