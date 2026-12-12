@@ -25,6 +25,7 @@ Chiudere una gestione ordinaria rende definitivo il consuntivo: i conguagli di o
 
 ## Regole
 
+- **Prima di cominciare, leggi la guida.** Le descrizioni dei tool di Stabilio sono brevi: regole complete, casi particolari e conferme richieste sono nella guida del server. Chiama `get_guide` con topic `"preventivi"`, `"rettifiche"` e `"conti"` e, per un singolo tool, `get_guide` con `tool`. Se la descrizione di un tool rimanda a `get_guide`, leggila prima di usarlo.
 - Non chiudere mai solo perché i controlli sono verdi: la decisione è dell'amministratore.
 - Il saldo di chiusura di `get_balances` resta provvisorio finché l'esercizio non è archiviato. Se mancano spese, un condomino risulta in credito anche se non lo è: segnalalo quando presenti i conguagli.
 - Per gli errori trovati dopo l'approvazione in assemblea non si riapre la gestione: si usano gli storni (`reverse_payment`, `reverse_expense_payment`) nella gestione in corso.
