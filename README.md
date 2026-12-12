@@ -9,9 +9,9 @@ La descrizione completa, le skill, l'installazione e le informazioni su dati e p
 ```
 plugin/                      plugin per Claude (quello inviato alla directory di Anthropic)
   .claude-plugin/plugin.json manifesto
+  .claude-plugin/icon.png    icona
   .mcp.json                  connettore https://mcp.stabilio.cloud/mcp
   skills/<nome>/SKILL.md     le skill, condivise da tutte le piattaforme
-  assets/icon.png            icona
 .claude-plugin/marketplace.json  marketplace per Claude Code (punta a plugin/)
 .codex-plugin/plugin.json    manifesto per ChatGPT e Codex (usa le skill di plugin/)
 .codex-mcp.json              connettore per OpenAI, con l'autorizzazione OAuth
