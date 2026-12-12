@@ -36,6 +36,27 @@ Serve un account Stabilio da amministratore di condominio. Se non ne hai uno, re
 
 **ChatGPT e Codex**: installa il plugin Stabilio dalla directory dei plugin di OpenAI. Anche qui, al primo utilizzo, accedi con il tuo account Stabilio.
 
+**skills.sh** (gli agenti supportati dalla CLI `skills`): installa le skill con
+
+```
+npx skills add uranea/stabilio-plugin
+```
+
+Questo comando installa solo le skill, non il connettore: aggiungilo a parte nella configurazione MCP del tuo agente, come server remoto HTTP all'indirizzo `https://mcp.stabilio.cloud/mcp`. Per esempio, nei client che usano il formato `mcpServers`:
+
+```json
+{
+  "mcpServers": {
+    "stabilio": {
+      "type": "http",
+      "url": "https://mcp.stabilio.cloud/mcp"
+    }
+  }
+}
+```
+
+Al primo utilizzo si apre la pagina di accesso di Stabilio. Le istruzioni per i singoli client sono nella [documentazione](https://stabilio.cloud/docs/integrazioni/claude-desktop-mcp/).
+
 Il plugin contiene due manifesti: `.claude-plugin/` per Claude e `.codex-plugin/` per ChatGPT e Codex, con le stesse skill e lo stesso connettore (`https://mcp.stabilio.cloud/mcp`). La configurazione del connettore per OpenAI, con l'autorizzazione OAuth, è in `.codex-mcp.json`.
 
 ## Come si usa
