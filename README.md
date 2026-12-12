@@ -72,6 +72,12 @@ Chiedi quello che ti serve in linguaggio naturale, per esempio:
 
 Prima di ogni operazione che non si può annullare (invio di comunicazioni, eliminazioni, approvazioni e chiusure) l'assistente ti mostra cosa sta per fare e aspetta la tua conferma.
 
+## Modelli AI usati da Stabilio
+
+Alcuni tool del connettore passano la richiesta a un altro modello AI, che scrive la risposta o il testo restituito: le bozze di convocazioni, verbali e comunicazioni ai condòmini, l'analisi dei verbali, la lettura dei documenti e delle fatture caricati, l'interpretazione di estratti conto, letture dei contatori e file da importare, e i suggerimenti su preventivi, segnalazioni e riconciliazione bancaria. Questi testi sono generati dai modelli **Claude** di **Anthropic, PBC**, che li esegue sui propri server come sub-responsabile del trattamento di Stabilio (elenco completo su https://stabilio.cloud/sub-responsabili.html). Gli altri tool leggono e scrivono i dati di Stabilio senza passare da un modello AI.
+
+*In English:* some tools of the Stabilio connector pass the user's request to another AI model that writes the answer (drafts of meeting notices, minutes and letters, document and invoice extraction, import parsing, suggestions). That model is Claude, run by Anthropic, PBC, as Stabilio's sub-processor.
+
 ## Dati e privacy
 
 - Il plugin non contiene codice eseguibile: solo le istruzioni delle skill e l'indirizzo del connettore.
