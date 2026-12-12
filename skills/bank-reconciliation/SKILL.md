@@ -5,6 +5,8 @@ description: Riconcilia l'estratto conto del condominio in Stabilio - abbina ogn
 
 # Riconciliazione bancaria
 
+> Serve il connettore Stabilio. Se i suoi tool non sono disponibili, segui la sezione "Se il connettore non è collegato" della skill `getting-started`.
+
 Ogni movimento del conto corrente del condominio deve avere un riscontro: un versamento delle rate, una spesa, oppure un movimento di cassa (giroconto, entrata varia, anticipo o restituzione all'amministratore). Finché ci sono movimenti senza riscontro, il saldo calcolato da Stabilio non quadra con la banca.
 
 ## Flusso

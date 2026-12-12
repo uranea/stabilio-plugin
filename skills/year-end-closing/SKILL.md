@@ -5,6 +5,8 @@ description: Chiude l'esercizio di un condominio in Stabilio - controlli di chiu
 
 # Chiusura dell'esercizio
 
+> Serve il connettore Stabilio. Se i suoi tool non sono disponibili, segui la sezione "Se il connettore non è collegato" della skill `getting-started`.
+
 Chiudere una gestione ordinaria rende definitivo il consuntivo: i conguagli di ogni condomino passano all'esercizio successivo come saldi di apertura e si salva la fotografia della situazione patrimoniale. Va fatto dopo la fine dell'esercizio e con i conti in ordine.
 
 ## Flusso

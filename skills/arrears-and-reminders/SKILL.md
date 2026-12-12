@@ -5,6 +5,8 @@ description: Gestisce i condòmini morosi in Stabilio - chi è in ritardo con le
 
 # Morosità e solleciti
 
+> Serve il connettore Stabilio. Se i suoi tool non sono disponibili, segui la sezione "Se il connettore non è collegato" della skill `getting-started`.
+
 Stabilio apre da solo una pratica di morosità quando le rate restano scadute, e manda in automatico i promemoria secondo l'escalation configurata. Questa skill serve per le azioni manuali.
 
 ## Vedere la situazione

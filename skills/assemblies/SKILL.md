@@ -5,6 +5,8 @@ description: Organizza un'assemblea condominiale con Stabilio dall'inizio alla f
 
 # Assemblee
 
+> Serve il connettore Stabilio. Se i suoi tool non sono disponibili, segui la sezione "Se il connettore non è collegato" della skill `getting-started`.
+
 Il ciclo di vita di un'assemblea è: bozza → convocata → svolta (oppure annullata).
 
 ## 1. Preparazione e convocazione

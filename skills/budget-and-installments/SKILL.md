@@ -5,6 +5,8 @@ description: Prepara e approva il preventivo di un condominio con Stabilio e ges
 
 # Preventivo e rate
 
+> Serve il connettore Stabilio. Se i suoi tool non sono disponibili, segui la sezione "Se il connettore non è collegato" della skill `getting-started`.
+
 In Stabilio una gestione si chiama preventivo: ordinario (uno per esercizio) o straordinario (lavori, collegato all'ordinario). Approvando un preventivo si genera il piano rate di tutte le unità.
 
 ## Preparare il preventivo
