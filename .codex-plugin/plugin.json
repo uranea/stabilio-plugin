@@ -1,6 +1,6 @@
 {
   "name": "stabilio",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Amministra i tuoi condomini con l'AI: rate e versamenti, riconciliazione bancaria, morosità, assemblee, verbali e chiusura dell'esercizio, tramite il connettore di Stabilio.",
   "author": {
     "name": "Uranea S.r.l.",
@@ -18,7 +18,7 @@
     "morosità",
     "gestionale"
   ],
-  "skills": "./skills/",
+  "skills": "./plugin/skills/",
   "mcpServers": "./.codex-mcp.json",
   "interface": {
     "displayName": "Stabilio",
@@ -46,12 +46,12 @@
       "Prepara il preventivo del prossimo anno"
     ],
     "brandColor": "#45684F",
-    "composerIcon": "./assets/icon.png",
-    "logo": "./assets/icon.png"
+    "composerIcon": "./plugin/assets/icon.png",
+    "logo": "./plugin/assets/icon.png"
   },
   "extensions": {
     "com.openai": {
-      "onboardingSkill": "./skills/getting-started/SKILL.md"
+      "onboardingSkill": "./plugin/skills/getting-started/SKILL.md"
     }
   }
 }
