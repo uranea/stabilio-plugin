@@ -1,0 +1,57 @@
+{
+  "name": "stabilio",
+  "version": "0.1.0",
+  "description": "Amministra i tuoi condomini con l'AI: rate e versamenti, riconciliazione bancaria, morosità, assemblee, verbali e chiusura dell'esercizio, tramite il connettore di Stabilio.",
+  "author": {
+    "name": "Uranea S.r.l.",
+    "url": "https://stabilio.cloud"
+  },
+  "homepage": "https://stabilio.cloud",
+  "repository": "https://github.com/uranea/stabilio-plugin",
+  "license": "MIT",
+  "keywords": [
+    "condominio",
+    "amministratore di condominio",
+    "rate condominiali",
+    "assemblea",
+    "verbale",
+    "morosità",
+    "gestionale"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.codex-mcp.json",
+  "interface": {
+    "displayName": "Stabilio",
+    "shortDescription": "Gestionale per condomini",
+    "longDescription": "Stabilio è il gestionale per amministratori di condominio pensato per essere usato con l'AI. Con questo plugin l'assistente lavora sui tuoi condomini al posto tuo: ti dice cosa fare oggi, prepara e approva il preventivo con il piano rate, registra i versamenti, riconcilia i movimenti bancari, segue morosità e solleciti, convoca le assemblee, scrive le bozze dei verbali e ti accompagna nella chiusura dell'esercizio. Accedi con il tuo account Stabilio: l'assistente vede solo i condomini e i dati a cui hai accesso nell'app, e chiede conferma prima delle operazioni irreversibili come eliminazioni e invii ai condòmini.",
+    "developerName": "Uranea S.r.l.",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write",
+      "Priorità del giorno e scadenze dei condomini",
+      "Preventivi, piano rate e versamenti",
+      "Riconciliazione dei movimenti bancari",
+      "Morosità e solleciti ai condòmini",
+      "Assemblee, convocazioni e verbali",
+      "Consuntivo e chiusura dell'esercizio"
+    ],
+    "websiteURL": "https://stabilio.cloud",
+    "supportURL": "https://stabilio.cloud/supporto.html",
+    "privacyPolicyURL": "https://stabilio.cloud/privacy.html",
+    "termsOfServiceURL": "https://stabilio.cloud/termini.html",
+    "defaultPrompt": [
+      "Cosa devo fare oggi nei miei condomini?",
+      "Chi è in ritardo con le rate?",
+      "Prepara il preventivo del prossimo anno"
+    ],
+    "brandColor": "#45684F",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/getting-started/SKILL.md"
+    }
+  }
+}
