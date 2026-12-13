@@ -13,7 +13,7 @@ Il plugin di Stabilio porta nel tuo assistente AI il lavoro quotidiano dell'ammi
 |---|---|
 | `getting-started` | Configurare Stabilio da zero: profilo, condominio, unità dal Catasto, condòmini |
 | `daily-priorities` | "Cosa devo fare oggi?": scadenze, obblighi, segnalazioni, morosità |
-| `budget-and-installments` | Preventivo, approvazione, piano rate, versamenti |
+| `budget-and-fees` | Preventivo, approvazione, piano rate, versamenti |
 | `bank-reconciliation` | Abbinare i movimenti bancari a rate e spese, quadratura con la banca |
 | `arrears-and-reminders` | Morosi, solleciti via email o PEC, piani di rientro |
 | `assemblies` | Convocazione, presenze e quorum, votazioni, verbale |
@@ -23,41 +23,9 @@ Il plugin di Stabilio porta nel tuo assistente AI il lavoro quotidiano dell'ammi
 
 Serve un account Stabilio da amministratore di condominio. Se non ne hai uno, registrati su [stabilio.cloud](https://stabilio.cloud).
 
-## Installazione
+## Primo utilizzo
 
-**Claude Code**
-
-```
-/plugin marketplace add uranea/stabilio-plugin
-/plugin install stabilio@stabilio
-```
-
-**Claude (web e desktop) e Cowork**: installa il plugin Stabilio dalla directory dei plugin. Al primo utilizzo il connettore Stabilio ti chiede di accedere con il tuo account.
-
-**ChatGPT e Codex**: installa il plugin Stabilio dalla directory dei plugin di OpenAI. Anche qui, al primo utilizzo, accedi con il tuo account Stabilio.
-
-**skills.sh** (gli agenti supportati dalla CLI `skills`): installa le skill con
-
-```
-npx skills add uranea/stabilio-plugin
-```
-
-Questo comando installa solo le skill, non il connettore: aggiungilo a parte nella configurazione MCP del tuo agente, come server remoto HTTP all'indirizzo `https://mcp.stabilio.cloud/mcp`. Per esempio, nei client che usano il formato `mcpServers`:
-
-```json
-{
-  "mcpServers": {
-    "stabilio": {
-      "type": "http",
-      "url": "https://mcp.stabilio.cloud/mcp"
-    }
-  }
-}
-```
-
-Al primo utilizzo si apre la pagina di accesso di Stabilio. Le istruzioni per i singoli client sono nella [documentazione](https://stabilio.cloud/docs/integrazioni/claude-desktop-mcp/).
-
-Le stesse skill e lo stesso connettore (`https://mcp.stabilio.cloud/mcp`) sono pubblicati anche per ChatGPT e Codex: i file per OpenAI sono nella radice del [repository](https://github.com/uranea/stabilio-plugin).
+Alla prima richiesta il connettore Stabilio apre la pagina di accesso: entra con il tuo account da amministratore e autorizza il collegamento. Gli altri modi di usare skill e connettore, anche con ChatGPT e Codex, sono descritti nel [repository](https://github.com/uranea/stabilio-plugin).
 
 ## Come si usa
 
@@ -80,7 +48,7 @@ Alcuni tool del connettore passano la richiesta a un altro modello AI, che scriv
 
 ## Dati e privacy
 
-- Il plugin non contiene codice eseguibile: solo le istruzioni delle skill e l'indirizzo del connettore.
+- Il plugin non contiene codice eseguibile: solo le istruzioni delle skill e il collegamento al connettore.
 - L'accesso avviene con OAuth sul tuo account Stabilio: l'assistente vede e modifica soltanto i dati a cui hai accesso nell'app, con gli stessi permessi.
 - Le richieste che fai all'assistente e i dati dei condomini che servono a rispondere passano tra il fornitore del tuo assistente AI e i server di Stabilio (`mcp.stabilio.cloud`, in Unione Europea).
 - Alcune operazioni, quando le chiedi, contattano servizi esterni: invio di email e PEC ai condòmini, ricerche al Catasto, lettura dei movimenti dalla tua banca con il consenso open banking.

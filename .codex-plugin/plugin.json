@@ -1,6 +1,6 @@
 {
   "name": "stabilio",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Amministra i tuoi condomini con l'AI: rate e versamenti, riconciliazione bancaria, morosità, assemblee, verbali e chiusura dell'esercizio, tramite il connettore di Stabilio.",
   "author": {
     "name": "Uranea S.r.l.",

@@ -11,7 +11,7 @@ Ogni movimento del conto corrente del condominio deve avere un riscontro: un ver
 
 ## Flusso
 
-1. **Movimenti aggiornati.** Se il conto è collegato in open banking (`get_bank_connection`), `sync_bank_account` scarica subito i movimenti nuovi. La banca consente circa quattro letture al giorno: oltre il limite va riprovato più tardi.
+1. **Movimenti aggiornati.** Se il conto è collegato in open banking (`get_bank_connection`), `sync_bank_account` importa subito i movimenti nuovi. La banca consente circa quattro letture al giorno: oltre il limite va riprovato più tardi.
 2. **Cosa manca.** `list_bank_movements` della gestione, filtrando i movimenti senza riscontro.
 3. **Per ogni movimento**, chiama `suggest_bank_movement_matches`: propone le rate o le spese compatibili senza scrivere nulla. Mostra le proposte all'utente.
 4. **Dopo la conferma**, chiudi il movimento con un solo tool:

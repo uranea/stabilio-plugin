@@ -1,5 +1,5 @@
 ---
-name: budget-and-installments
+name: budget-and-fees
 description: Prepara e approva il preventivo di un condominio con Stabilio e gestisce il piano rate che ne deriva - voci, criteri di ripartizione, millesimi, scadenze e importi delle rate, registrazione dei versamenti dei condòmini. Usala per "prepara il preventivo 2027", "approva il preventivo", "cambia le scadenze delle rate", "il signor X ha pagato", "chi è in regola con le rate?".
 ---
 
@@ -19,7 +19,7 @@ In Stabilio una gestione si chiama preventivo: ordinario (uno per esercizio) o s
 ## Approvare
 
 - Prima di `approve_preventivo` riepiloga voci, totale e numero di rate (quello impostato sul condominio, di default 4) e chiedi conferma. L'approvazione genera il piano rate in un'unica operazione.
-- Se l'assemblea ha deliberato date o importi diversi, impostali dopo con `update_installments`. Il totale di ogni unità deve restare quello del preventivo.
+- Se l'assemblea ha deliberato date o importi diversi, impostali dopo con il tool che modifica le rate del piano. Il totale di ogni unità deve restare quello del preventivo.
 - `unapprove_preventivo` riporta in bozza ma **elimina il piano rate**: usalo solo con conferma esplicita e mai se ci sono pagamenti confermati.
 
 ## Versamenti
