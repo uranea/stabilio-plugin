@@ -13,7 +13,7 @@ Il plugin di Stabilio porta nel tuo assistente AI il lavoro quotidiano dell'ammi
 |---|---|
 | `getting-started` | Configurare Stabilio da zero: profilo, condominio, unità dal Catasto, condòmini |
 | `daily-priorities` | "Cosa devo fare oggi?": scadenze, obblighi, segnalazioni, morosità |
-| `budget-and-installments` | Preventivo, approvazione, piano rate, versamenti |
+| `budget-and-fees` | Preventivo, approvazione, piano rate, versamenti |
 | `bank-reconciliation` | Abbinare i movimenti bancari a rate e spese, quadratura con la banca |
 | `arrears-and-reminders` | Morosi, solleciti via email o PEC, piani di rientro |
 | `assemblies` | Convocazione, presenze e quorum, votazioni, verbale |

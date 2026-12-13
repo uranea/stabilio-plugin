@@ -24,7 +24,7 @@ Quando il connettore è collegato, riparti dal primo passo qui sotto.
 
    Il Catasto non conosce i millesimi: chiedili all'utente o ricavali dalla tabella millesimale che fornisce. Prima di `create_apartments` mostra sempre l'elenco completo (unità, proprietari, millesimi) e aspetta la conferma.
 5. **Condòmini.** I proprietari si creano insieme alle unità. Gli inquilini si aggiungono con `add_apartment_tenant` (cerca prima la persona con `search_users`, se non esiste usa `create_and_assign_user`). Creare o collegare una persona non le manda nessuna email: l'invito all'app parte solo con `invite_user`, da usare dopo averlo chiesto all'amministratore.
-6. **Primo preventivo.** Prosegui con la skill `budget-and-installments`.
+6. **Primo preventivo.** Prosegui con la skill `budget-and-fees`.
 
 ## Regole
 
