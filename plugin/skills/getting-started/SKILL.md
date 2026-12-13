@@ -9,12 +9,7 @@ Stabilio è un gestionale per amministratori di condominio che si usa per intero
 
 ## Se il connettore non è collegato
 
-Le skill di Stabilio funzionano solo con il connettore Stabilio, che dà accesso ai tool (`get_onboarding_status`, `list_buildings` e gli altri). Se questi tool non sono disponibili, per esempio perché le skill sono state installate da sole con `npx skills add`, non provare a improvvisare: spiega all'utente che deve prima collegare il connettore al suo assistente.
-
-- Indirizzo del connettore: `https://mcp.stabilio.cloud/mcp` (server MCP remoto, trasporto HTTP).
-- Si aggiunge come connettore personalizzato o server MCP nelle impostazioni dell'assistente. In un client a riga di comando basta di solito una voce `stabilio` con questo URL e tipo `http` nella configurazione MCP.
-- Al primo utilizzo si apre la pagina di accesso di Stabilio: l'utente entra con il suo account e autorizza il collegamento. Serve un account da amministratore; chi non lo ha si registra su https://stabilio.cloud.
-- Istruzioni passo per passo: https://stabilio.cloud/docs/integrazioni/claude-desktop-mcp/. Assistenza: https://stabilio.cloud/supporto.html.
+Le skill di Stabilio funzionano solo con il connettore Stabilio, che dà accesso ai tool (`get_onboarding_status`, `list_buildings` e gli altri). Se questi tool non sono disponibili non provare a improvvisare: spiega all'utente che deve prima collegare il connettore Stabilio al suo assistente, dalla sezione dei connettori, e accedere con il suo account da amministratore Stabilio. Chi non ha un account deve prima registrarsi sul sito di Stabilio, dove trova anche la guida al collegamento (sezione Integrazioni della documentazione) e l'assistenza.
 
 Quando il connettore è collegato, riparti dal primo passo qui sotto.
 

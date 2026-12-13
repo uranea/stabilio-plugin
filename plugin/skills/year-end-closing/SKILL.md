@@ -20,7 +20,7 @@ Chiudere una gestione ordinaria rende definitivo il consuntivo: i conguagli di o
    - `get_financial_statement`: rendiconto per voce, preventivato contro speso;
    - `get_consuntivo_report`: consuntivo completo con il conguaglio di ogni condomino e la situazione patrimoniale;
    - `get_balance_sheet`: situazione patrimoniale a una data;
-   - `export_building_data`: link per scaricare questi prospetti in PDF o Excel.
+   - `export_building_data`: link a questi prospetti in PDF o Excel.
 4. **Chiusura.** Quando `get_closing_check` non ha più blocchi e l'utente ha confermato i punti aperti, chiama `close_budget`. Chiedi il consenso esplicito e spiega che un ordinario chiuso si può riaprire (`reopen_budget`) solo finché l'assemblea non ha approvato il consuntivo, mentre uno straordinario chiuso non si riapre.
 
 ## Regole
