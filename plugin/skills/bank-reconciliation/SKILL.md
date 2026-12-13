@@ -23,6 +23,7 @@ Ogni movimento del conto corrente del condominio deve avere un riscontro: un ver
 
 ## Regole
 
+- **Prima di cominciare, leggi la guida.** Le descrizioni dei tool di Stabilio sono brevi: regole complete, casi particolari e conferme richieste sono nella guida del server. Chiama `get_guide` con topic `"banca"` e `get_guide` con topic `"conti"` e, per un singolo tool, `get_guide` con `tool`. Se la descrizione di un tool rimanda a `get_guide`, leggila prima di usarlo.
 - Non abbinare mai senza conferma dell'utente quando ci sono più candidati o l'importo non coincide.
 - Non creare una spesa per un'uscita che ne ha già una: controlla sempre le proposte prima.
 - Un versamento già registrato a mano senza movimento compare tra i candidati: collegalo con `existing_payment_id` invece di registrarne un secondo.
