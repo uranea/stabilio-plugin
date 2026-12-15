@@ -34,3 +34,4 @@ In Stabilio una gestione si chiama preventivo: ordinario (uno per esercizio) o s
 - Gli importi nei tool sono in euro, salvo dove il tool dice diversamente.
 - Un saldo positivo è un credito del condomino, uno negativo un debito.
 - I saldi di apertura dell'esercizio vengono dalla chiusura del precedente. `set_balance` li sovrascrive a mano: usalo solo per il primo esercizio caricato in Stabilio, e con conferma.
+- Per rate importate da Danea usa le quote nominative di `get_rate_schedule` con `detail: "full"`. Una scadenza può essere condivisa fra uscente e subentrante. Mostra il dovuto e il pagato di ciascuno, anche se manca un utente collegato.
