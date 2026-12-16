@@ -28,7 +28,7 @@ Quando il connettore è collegato, riparti dal primo passo qui sotto.
 
 ## Regole
 
-- **Prima di cominciare, leggi la guida.** Le descrizioni dei tool di Stabilio sono brevi: regole complete, casi particolari e conferme richieste sono nella guida del server. Chiama `get_guide` con topic `"primi_passi"` e `get_guide` con topic `"condomini"` e, per un singolo tool, `get_guide` con `tool`. Se la descrizione di un tool rimanda a `get_guide`, leggila prima di usarlo.
+- **Prima di cominciare, leggi la guida.** Le descrizioni dei tool di Stabilio sono brevi: regole complete, casi particolari e conferme richieste sono nella guida del server. Chiama `get_guide` con topic `"primi_passi"` e `get_guide` con topic `"condomini"` e, per un singolo tool, `get_guide` con `tool`. Prima di usare un tool per la prima volta leggi `get_guide` con `tool`: riporta anche la spiegazione di tutti i parametri, che nell'elenco dei tool è ridotta.
 - Quasi tutti i tool lavorano su un condominio (`building_id`). Se l'utente ne amministra più d'uno e non lo indica, ricavalo con `list_buildings` e chiedi quando c'è un dubbio.
 - Se l'utente arriva da un altro gestionale (Danea), segui la procedura di import di Danea invece di ricreare tutto a mano: `get_danea_upload_info` spiega come caricare il backup.
 - Per far arrivare documenti e fatture senza caricarli dalla conversazione, `get_forwarding_info` restituisce l'indirizzo email di acquisizione.

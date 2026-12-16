@@ -30,7 +30,7 @@ In Stabilio una gestione si chiama preventivo: ordinario (uno per esercizio) o s
 
 ## Regole
 
-- **Prima di cominciare, leggi la guida.** Le descrizioni dei tool di Stabilio sono brevi: regole complete, casi particolari e conferme richieste sono nella guida del server. Chiama `get_guide` con topic `"preventivi"`, `"ripartizione"` e `"rate"` e, per un singolo tool, `get_guide` con `tool`. Se la descrizione di un tool rimanda a `get_guide`, leggila prima di usarlo.
+- **Prima di cominciare, leggi la guida.** Le descrizioni dei tool di Stabilio sono brevi: regole complete, casi particolari e conferme richieste sono nella guida del server. Chiama `get_guide` con topic `"preventivi"`, `"ripartizione"` e `"rate"` e, per un singolo tool, `get_guide` con `tool`. Prima di usare un tool per la prima volta leggi `get_guide` con `tool`: riporta anche la spiegazione di tutti i parametri, che nell'elenco dei tool è ridotta.
 - Gli importi nei tool sono in euro, salvo dove il tool dice diversamente.
 - Un saldo positivo è un credito del condomino, uno negativo un debito.
 - I saldi di apertura dell'esercizio vengono dalla chiusura del precedente. `set_balance` li sovrascrive a mano: usalo solo per il primo esercizio caricato in Stabilio, e con conferma.

@@ -27,7 +27,7 @@ Stabilio apre da solo una pratica di morosità quando le rate restano scadute, e
 
 ## Regole
 
-- **Prima di cominciare, leggi la guida.** Le descrizioni dei tool di Stabilio sono brevi: regole complete, casi particolari e conferme richieste sono nella guida del server. Chiama `get_guide` con topic `"morosita"` e `get_guide` con topic `"rate"` e, per un singolo tool, `get_guide` con `tool`. Se la descrizione di un tool rimanda a `get_guide`, leggila prima di usarlo.
+- **Prima di cominciare, leggi la guida.** Le descrizioni dei tool di Stabilio sono brevi: regole complete, casi particolari e conferme richieste sono nella guida del server. Chiama `get_guide` con topic `"morosita"` e `get_guide` con topic `"rate"` e, per un singolo tool, `get_guide` con `tool`. Prima di usare un tool per la prima volta leggi `get_guide` con `tool`: riporta anche la spiegazione di tutti i parametri, che nell'elenco dei tool è ridotta.
 - Ogni sollecito è un invio reale per email o PEC e non si può ritirare. Prima di inviare mostra destinatario, canale, rata e importo, e procedi solo con la conferma esplicita dell'amministratore. Per più condòmini, mostra l'elenco completo e chiedi una conferma per l'elenco.
 - Prima di sollecitare controlla che il versamento non sia già arrivato in banca e non ancora abbinato (skill `bank-reconciliation`): sollecitare chi ha già pagato è l'errore più costoso.
 - La PEC funziona solo se è configurata nelle impostazioni dell'amministratore: se il tool lo segnala, proponi l'email o spiega come configurarla.

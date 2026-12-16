@@ -34,6 +34,6 @@ Il ciclo di vita di un'assemblea è: bozza → convocata → svolta (oppure annu
 
 ## Regole
 
-- **Prima di cominciare, leggi la guida.** Le descrizioni dei tool di Stabilio sono brevi: regole complete, casi particolari e conferme richieste sono nella guida del server. Chiama `get_guide` con topic `"assemblee"` e, per un singolo tool, `get_guide` con `tool`. Se la descrizione di un tool rimanda a `get_guide`, leggila prima di usarlo.
+- **Prima di cominciare, leggi la guida.** Le descrizioni dei tool di Stabilio sono brevi: regole complete, casi particolari e conferme richieste sono nella guida del server. Chiama `get_guide` con topic `"assemblee"` e, per un singolo tool, `get_guide` con `tool`. Prima di usare un tool per la prima volta leggi `get_guide` con `tool`: riporta anche la spiegazione di tutti i parametri, che nell'elenco dei tool è ridotta.
 - Usa i dati del registro (`get_assemblea_register`), non stime: quorum e maggioranze dipendono dai millesimi di Proprietà generale e dal numero di teste.
 - Un'assemblea che non si terrà va annullata con `set_assemblea_status` (`cancelled`), non eliminata.
