@@ -20,7 +20,7 @@ description: Prepara il quadro della giornata di un amministratore di condominio
 
 ## Regole
 
-- **Prima di cominciare, leggi la guida.** Le descrizioni dei tool di Stabilio sono brevi: regole complete, casi particolari e conferme richieste sono nella guida del server. Chiama `get_guide` con topic `"cruscotto"` e, per un singolo tool, `get_guide` con `tool`. Se la descrizione di un tool rimanda a `get_guide`, leggila prima di usarlo.
+- **Prima di cominciare, leggi la guida.** Le descrizioni dei tool di Stabilio sono brevi: regole complete, casi particolari e conferme richieste sono nella guida del server. Chiama `get_guide` con topic `"cruscotto"` e, per un singolo tool, `get_guide` con `tool`. Prima di usare un tool per la prima volta leggi `get_guide` con `tool`: riporta anche la spiegazione di tutti i parametri, che nell'elenco dei tool è ridotta.
 - Non eseguire azioni che modificano dati o inviano comunicazioni solo perché compaiono nella lista: proponile e aspetta la conferma.
 - Se un condominio importato è "da confermare", spiega che finché non viene confermato non riceve comunicazioni (promemoria, solleciti, avvisi) e proponi di controllarne il riepilogo con `get_danea_import_review`.
 - Se compaiono anagrafiche importate da Danea da verificare o nomi da dividere, mostra l'elenco di `list_danea_people_to_check`: per le anagrafiche dubbie (più persone, eredi, nomi di più parole) correggi il nome con `update_building_user` e segnale come verificate con `verify_danea_people`; per un import precedente mostra la divisione proposta prima/dopo e applicala con `split_danea_names` solo dopo la conferma dell'utente.
