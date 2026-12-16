@@ -24,7 +24,7 @@ Ogni movimento del conto corrente del condominio deve avere un riscontro: un ver
 
 ## Regole
 
-- **Prima di cominciare, leggi la guida.** Le descrizioni dei tool di Stabilio sono brevi: regole complete, casi particolari e conferme richieste sono nella guida del server. Chiama `get_guide` con topic `"banca"` e `get_guide` con topic `"conti"` e, per un singolo tool, `get_guide` con `tool`. Prima di usare un tool per la prima volta leggi `get_guide` con `tool`: riporta anche la spiegazione di tutti i parametri, che nell'elenco dei tool è ridotta.
+- **Prima di cominciare, leggi la guida.** Le descrizioni dei tool di Stabilio sono brevi: regole complete, casi particolari e conferme richieste sono nella guida del server. Chiama `get_guide` con topic `"banca"` , `get_guide` con topic `"conti"` e, per rimborsi e uscite divise, `get_guide` con topic `"rimborsi"`; per un singolo tool, `get_guide` con `tool`. Prima di usare un tool per la prima volta leggi `get_guide` con `tool`: riporta anche la spiegazione di tutti i parametri, che nell'elenco dei tool è ridotta.
 - Non abbinare mai senza conferma dell'utente quando ci sono più candidati o l'importo non coincide.
 - Non creare una spesa per un'uscita che ne ha già una: controlla sempre le proposte prima.
 - Un rimborso uscito dalla banca si registra sul movimento con `split_bank_movement`, non con `record_refund` (che è per i rimborsi pagati a mano, es. in contanti): altrimenti la banca lo conta due volte.
