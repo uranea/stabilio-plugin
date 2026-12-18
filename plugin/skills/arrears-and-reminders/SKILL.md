@@ -7,7 +7,7 @@ description: Gestisce i condòmini morosi in Stabilio - chi è in ritardo con le
 
 > Serve il connettore Stabilio. Se i suoi tool non sono disponibili, segui la sezione "Se il connettore non è collegato" della skill `getting-started`.
 
-Stabilio apre da solo una pratica di morosità quando le rate restano scadute, e manda in automatico i promemoria secondo l'escalation configurata. Questa skill serve per le azioni manuali.
+Stabilio apre da solo una pratica di morosità quando le rate restano scadute, e manda in automatico i promemoria secondo l'escalation configurata. Questa skill serve per le azioni manuali e per decidere se gli invii automatici restano attivi.
 
 ## Vedere la situazione
 
@@ -24,6 +24,7 @@ Stabilio apre da solo una pratica di morosità quando le rate restano scadute, e
 - **Piano di rientro** concordato: `create_delinquency_payment_plan`. Sospende l'escalation finché le rate del piano vengono pagate.
 - **Chiusura**: `transition_delinquency_case` con `resolve` (debito saldato) o `legal` (passa al legale, fuori dall'escalation automatica).
 - **Testi delle comunicazioni** del condominio: `list_communication_templates`, `upsert_communication_template`.
+- **Solleciti automatici del condominio**: `set_automatic_reminders`. Accende o spegne insieme i promemoria delle rate in scadenza e i solleciti di morosità automatici. Lo stato attuale è in `get_building`. Da spenti le pratiche restano aggiornate ma non avanzano, e gli invii manuali qui sopra restano possibili. Chiedi conferma prima di cambiarlo.
 
 ## Regole
 
@@ -31,4 +32,5 @@ Stabilio apre da solo una pratica di morosità quando le rate restano scadute, e
 - Ogni sollecito è un invio reale per email o PEC e non si può ritirare. Prima di inviare mostra destinatario, canale, rata e importo, e procedi solo con la conferma esplicita dell'amministratore. Per più condòmini, mostra l'elenco completo e chiedi una conferma per l'elenco.
 - Prima di sollecitare controlla che il versamento non sia già arrivato in banca e non ancora abbinato (skill `bank-reconciliation`): sollecitare chi ha già pagato è l'errore più costoso.
 - La PEC funziona solo se è configurata nelle impostazioni dell'amministratore: se il tool lo segnala, proponi l'email o spiega come configurarla.
+- Una pratica con "sollecito automatico fermo: manca l'email" (o la PEC, o il cellulare) non riceve nulla finché il debitore non ha quel recapito; la segnala anche `get_priority_items`. Proponi di aggiungere il recapito con `update_building_user` o di inviare il sollecito con un altro canale.
 - Se la rata arriva da Danea, verifica le quote nominative con `get_rate_schedule` e `detail: "full"`. Non sollecitare al subentrante il debito di un uscente. Se il riparto è da verificare, controlla prima gli importi e i versamenti con l’amministratore.
