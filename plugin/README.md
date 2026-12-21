@@ -7,7 +7,7 @@ Il plugin di Stabilio porta nel tuo assistente AI il lavoro quotidiano dell'ammi
 ## Cosa contiene
 
 - **Il connettore Stabilio** (server MCP remoto su `https://mcp.stabilio.cloud/mcp`), con oltre 270 strumenti per leggere e aggiornare i dati dei tuoi condomini.
-- **Sette skill** che spiegano all'assistente i flussi di lavoro, in che ordine usare gli strumenti e quando chiederti conferma:
+- **Otto skill** che spiegano all'assistente i flussi di lavoro, in che ordine usare gli strumenti e quando chiederti conferma:
 
 | Skill | A cosa serve |
 |---|---|
@@ -17,6 +17,7 @@ Il plugin di Stabilio porta nel tuo assistente AI il lavoro quotidiano dell'ammi
 | `bank-reconciliation` | Abbinare i movimenti bancari a rate e spese, quadratura con la banca |
 | `arrears-and-reminders` | Morosi, solleciti via email o PEC, piani di rientro |
 | `assemblies` | Convocazione, presenze e quorum, votazioni, verbale |
+| `annual-tax-filing` | Pratica fiscale annuale: CU dei fornitori, anomalie, congelamento e consegna |
 | `year-end-closing` | Controlli di chiusura, consuntivo, conguagli, archiviazione |
 
 ## Requisiti
