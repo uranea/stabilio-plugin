@@ -18,7 +18,7 @@ Ogni movimento del conto corrente del condominio deve avere un riscontro: un ver
    - entrata da un condomino: `reconcile_bank_movement` con `apartment_id` (ripartisce sulle rate dalla più vecchia) oppure con `allocations` per importi precisi su rate precise;
    - uscita per una spesa già registrata: `reconcile_bank_movement` con `expense_id`;
    - uscita per una spesa non ancora registrata: prima `create_expense` (con la voce del preventivo, così ha già il criterio di ripartizione), poi `reconcile_bank_movement` con il suo `expense_id`;
-   - giroconti, entrate varie, anticipi e restituzioni all'amministratore, restituzione di quote di un fondo (`fund_payout`, con il fondo): `allocate_bank_movement`;
+   - giroconti, entrate varie, anticipi e restituzioni all'amministratore, restituzione di quote di un fondo (`fund_payout`, con il fondo): `allocate_bank_movement`. `fund_payout` riduce il fondo per tutti: usalo solo se l'assemblea ha deliberato la restituzione. La quota del fondo di un'unità venduta resta all'unità; se il condominio la restituisce comunque al venditore, registrala come spesa ripartita al 100% sull'unità e paga quella spesa;
    - uscita che restituisce denaro a un proprietario o inquilino, anche passato (es. il conguaglio a credito al venditore dopo un subentro), o che paga più cose insieme: `split_bank_movement` con una riga per causale (`refund`, `expense_payment`, al massimo una tra `fund_payout` e `administrator_refund`). La somma delle righe è l'importo del movimento; va bene anche una sola riga `refund`. Mostra le righe all'utente prima di confermare.
 5. **Verifica finale.** `get_bank_check` confronta il saldo calcolato con quello della banca alla data dell'ultimo movimento.
 
