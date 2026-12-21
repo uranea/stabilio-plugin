@@ -12,11 +12,11 @@ Il condominio, come sostituto d'imposta, rilascia ogni anno una CU a ciascun for
 ## Flusso
 
 1. **Modo di lavoro.** `get_tax_filing` dice se la pratica esiste. Se no, o se la fiscalità è disattivata, chiedi all'utente chi prepara le CU e imposta `set_tax_filings_mode`: `self` (le prepara Stabilio), `accountant` (le prepara il commercialista: Stabilio mostra solo quadratura e scadenze), `off`. Serve un piano che include la fiscalità.
-2. **Creare e precompilare.** `create_tax_filing` per l'anno d'imposta, poi `refresh_tax_filing`. Si ripete ogni volta che cambiano pagamenti o spese: aggiorna le bozze; le CU congelate non cambiano e le differenze compaiono nella risposta.
-3. **Leggere il quadro.** `get_tax_filing`: CU in bozza, pronte, congelate da consegnare e consegnate, anomalie, scadenze (consegna ai percipienti 16 marzo; trasmissione per causale) e quadratura con il riepilogo annuale. `list_tax_certificates` e `get_tax_certificate` per il dettaglio.
+2. **Creare e precompilare.** `refresh_tax_filing` con l'anno d'imposta: crea la pratica se manca e precompila le CU. Si ripete ogni volta che cambiano pagamenti o spese: aggiorna le bozze; le CU congelate non cambiano e le differenze compaiono nella risposta.
+3. **Leggere il quadro.** `get_tax_filing`: CU in bozza, pronte, congelate da consegnare e consegnate, anomalie, scadenze (consegna ai percipienti 16 marzo; trasmissione per causale) e quadratura con il riepilogo annuale. `get_tax_filing` elenca anche le CU (filtro `status`); `get_tax_certificate` per il dettaglio di una.
 4. **Anomalie.** Per ognuna spiega il messaggio all'utente e risolvi:
    - dubbi su una voce: `resolve_tax_issue` con `include` (conta nella CU), `exclude` (esclusa: serve sempre un motivo, chiedilo all'utente) o `category` (cambia la causale);
-   - anagrafica del fornitore incompleta: `update_tax_certificate` con `recipient`, e per tenerla nella rubrica `update_contact_tax_profile` con `from_certificate_id` (dopo conferma);
+   - anagrafica del fornitore incompleta: `update_tax_certificate` con `recipient`, e per riportarla nel contatto sempre `update_tax_certificate` con `copy_recipient_to_contact` e `confirm: true` (sovrascrive il profilo fiscale del contatto: chiedi prima conferma);
    - anomalie bloccanti della pratica (es. codice fiscale del firmatario mancante): finché ci sono, nessuna CU si congela, nemmeno quelle pronte. Non proporre il congelamento: risolvi prima e rifai `refresh_tax_filing`.
 5. **Stime.** Gli importi stimati (non ricavati da fattura o pagamento) vanno mostrati all'utente e poi confermati con `update_tax_certificate` e `confirm_estimates`, o corretti riga per riga.
 6. **Congelare.** Per ogni CU pronta, dopo il via libera dell'utente, `finalize_tax_certificate` con `confirm: true`: crea una revisione immutabile e il PDF. Una modifica successiva genera una revisione nuova da congelare e riconsegnare.
