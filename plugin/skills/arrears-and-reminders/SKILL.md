@@ -12,14 +12,14 @@ Stabilio apre da solo una pratica di morosità quando le rate restano scadute, e
 ## Vedere la situazione
 
 - Morosi di un condominio, con contatti e importo dovuto: `list_delinquent_tenants`.
-- Pratiche aperte (tutti i condomini o uno solo): `list_delinquency_cases`; con `metrics: true` il quadro d'insieme (totale in sofferenza, per anzianità e per condominio).
+- Pratiche aperte (tutti i condomini o uno solo): `list_delinquency_cases`; con `group_by: "person"` mostra il totale per persona e condominio, interessi inclusi, e il dettaglio delle unità filtrate. Con `metrics: true` il quadro d'insieme (totale in sofferenza, per anzianità e per condominio).
 - Dettaglio di una pratica (importi, interessi, comunicazioni già inviate, piano di rientro): `get_delinquency_case`.
 - Solleciti manuali già mandati per una rata: `get_reminder_history`.
 
 ## Azioni
 
 - **Sollecito su una rata**: `send_payment_reminder`, con i dati presi da `list_delinquent_tenants`.
-- **Passo successivo dell'escalation** senza aspettare i giorni previsti: `transition_delinquency_case` con `escalate`. Anche questo è un invio al condomino.
+- **Passo successivo dell'escalation** senza aspettare i giorni previsti: `transition_delinquency_case` con `escalate`. Prima mostra tutte le pratiche aperte della persona allo stesso livello nello stesso condominio e chiedi conferma per il gruppo. Con `confirm: true` basta una sola chiamata su una di queste pratiche. Un solo messaggio le fa avanzare insieme. Verifica gli ID inclusi nella risposta ed evita di ripetere l'operazione sulle altre unità perché invieresti il livello successivo.
 - **Coobbligati in solido** (acquirente e venditore di un subentro, usufruttuario e nudo proprietario): `remind_delinquency_co_debtor`.
 - **Piano di rientro** concordato: `create_delinquency_payment_plan`. Sospende l'escalation finché le rate del piano vengono pagate.
 - **Chiusura**: `transition_delinquency_case` con `resolve` (debito saldato) o `legal` (passa al legale, fuori dall'escalation automatica).

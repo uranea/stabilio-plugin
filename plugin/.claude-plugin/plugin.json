@@ -1,7 +1,7 @@
 {
   "name": "stabilio",
   "displayName": "Stabilio",
-  "version": "0.1.12",
+  "version": "0.1.13",
   "description": "Amministra i tuoi condomini con l'AI: rate e versamenti, riconciliazione bancaria, morosità, assemblee, verbali e chiusura dell'esercizio. Dopo la tua conferma può inviare email e PEC, condividere documenti, eliminare dati e gestire gli accessi; non esegue pagamenti.",
   "author": {
     "name": "Uranea S.r.l.",

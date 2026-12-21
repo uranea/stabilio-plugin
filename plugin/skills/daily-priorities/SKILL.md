@@ -14,7 +14,7 @@ description: Prepara il quadro della giornata di un amministratore di condominio
    - obblighi normativi (verifica ascensore, revisione caldaia, antincendio…): `list_obligations`, e `complete_obligation` quando l'utente dice che il controllo è stato fatto;
    - segnalazioni di guasto: `list_tickets`, `get_ticket`, e `list_pending_ticket_emails` per le email ancora da assegnare;
    - sinistri assicurativi: `list_claims`, `get_claim`;
-   - morosità: `list_delinquency_cases` con `metrics: true` per il quadro d'insieme;
+   - morosità: `list_delinquency_cases` con `metrics: true` per il quadro d'insieme oppure con `group_by: "person"` per i totali per persona e condominio, interessi inclusi;
    - un solo condominio: `get_building_suggestions`.
 3. **Rispondi in modo operativo.** Raggruppa per urgenza, poi per condominio. Per ogni voce indica cosa fare e proponi il passo successivo ("vuoi che prepari il sollecito?", "segno come completata la verifica?").
 
