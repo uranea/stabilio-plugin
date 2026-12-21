@@ -11,14 +11,15 @@ Stabilio apre da solo una pratica di morosità quando le rate restano scadute, e
 
 ## Vedere la situazione
 
-- Morosi di un condominio, con contatti e importo dovuto: `list_delinquent_tenants`.
+- Morosi di un condominio: `list_delinquent_tenants`. Una voce per persona, con contatti, totale dovuto e tutte le sue rate scadute, anche su più unità.
 - Pratiche aperte (tutti i condomini o uno solo): `list_delinquency_cases`; con `metrics: true` il quadro d'insieme (totale in sofferenza, per anzianità e per condominio).
 - Dettaglio di una pratica (importi, interessi, comunicazioni già inviate, piano di rientro): `get_delinquency_case`.
 - Solleciti manuali già mandati per una rata: `get_reminder_history`.
 
 ## Azioni
 
-- **Sollecito su una rata**: `send_payment_reminder`, con i dati presi da `list_delinquent_tenants`.
+- **Sollecito a un condomino**: `send_payment_reminder` con `user_id` e `recipient_type` presi da `list_delinquent_tenants`. Parte un messaggio solo con tutte le rate scadute della persona e il totale, anche se ha più unità: non mandare un sollecito per unità.
+- **Sollecito di una sola rata**, solo se l'amministratore lo chiede: `send_payment_reminder` con `installment_id` e `recipient_id`.
 - **Passo successivo dell'escalation** senza aspettare i giorni previsti: `transition_delinquency_case` con `escalate`. Anche questo è un invio al condomino.
 - **Coobbligati in solido** (acquirente e venditore di un subentro, usufruttuario e nudo proprietario): `remind_delinquency_co_debtor`.
 - **Piano di rientro** concordato: `create_delinquency_payment_plan`. Sospende l'escalation finché le rate del piano vengono pagate.
@@ -29,7 +30,7 @@ Stabilio apre da solo una pratica di morosità quando le rate restano scadute, e
 ## Regole
 
 - **Prima di cominciare, leggi la guida.** Le descrizioni dei tool di Stabilio sono brevi: regole complete, casi particolari e conferme richieste sono nella guida del server. Chiama `get_guide` con topic `"morosita"` e `get_guide` con topic `"rate"` e, per un singolo tool, `get_guide` con `tool`. Prima di usare un tool per la prima volta leggi `get_guide` con `tool`: riporta anche la spiegazione di tutti i parametri, che nell'elenco dei tool è ridotta.
-- Ogni sollecito è un invio reale per email o PEC e non si può ritirare. Prima di inviare mostra destinatario, canale, rata e importo, e procedi solo con la conferma esplicita dell'amministratore. Per più condòmini, mostra l'elenco completo e chiedi una conferma per l'elenco.
+- Ogni sollecito è un invio reale per email o PEC e non si può ritirare. Prima di inviare mostra destinatario, canale, rate (unità, scadenza, importo) e totale, e procedi solo con la conferma esplicita dell'amministratore. Per più condòmini, mostra l'elenco completo e chiedi una conferma per l'elenco.
 - Prima di sollecitare controlla che il versamento non sia già arrivato in banca e non ancora abbinato (skill `bank-reconciliation`): sollecitare chi ha già pagato è l'errore più costoso.
 - La PEC funziona solo se è configurata nelle impostazioni dell'amministratore: se il tool lo segnala, proponi l'email o spiega come configurarla.
 - Una pratica con "sollecito automatico fermo: manca l'email" (o la PEC, o il cellulare) non riceve nulla finché il debitore non ha quel recapito; la segnala anche `get_priority_items`. Proponi di aggiungere il recapito con `update_building_user` o di inviare il sollecito con un altro canale.
