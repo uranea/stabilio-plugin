@@ -24,7 +24,7 @@ Stabilio apre da solo una pratica di morosità quando le rate restano scadute, e
 - **Coobbligati in solido** (acquirente e venditore di un subentro, usufruttuario e nudo proprietario): `remind_delinquency_co_debtor`.
 - **Piano di rientro** concordato: `create_delinquency_payment_plan`. Sospende l'escalation finché le rate del piano vengono pagate.
 - **Chiusura**: `transition_delinquency_case` con `resolve` (debito saldato) o `legal` (passa al legale, fuori dall'escalation automatica).
-- **Testi delle comunicazioni** del condominio: `list_communication_templates`, `upsert_communication_template`.
+- **Testi delle comunicazioni** del condominio: `list_communication_templates`, `upsert_communication_template`. Nei testi `{{building_iban}}` riporta l'IBAN del condominio su cui pagare: tienilo quando riscrivi un template. Se il condominio non ha l'IBAN, proponi di impostarlo con `update_building`.
 - **Solleciti automatici del condominio**: `set_automatic_reminders`. Accende o spegne insieme i promemoria delle rate in scadenza e i solleciti di morosità automatici. Lo stato attuale è in `get_building`. Da spenti le pratiche restano aggiornate ma non avanzano, e gli invii manuali qui sopra restano possibili. Chiedi conferma prima di cambiarlo.
 
 ## Regole
