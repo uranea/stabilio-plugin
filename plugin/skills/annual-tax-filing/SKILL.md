@@ -11,7 +11,7 @@ Il condominio, come sostituto d'imposta, rilascia ogni anno una CU a ciascun for
 
 ## Flusso
 
-1. **Modo di lavoro.** `get_tax_filing` dice se la pratica esiste. Se no, o se la fiscalità è disattivata, chiedi all'utente chi prepara le CU e imposta `set_tax_filings_mode`: `self` (le prepara Stabilio), `accountant` (le prepara il commercialista: Stabilio mostra solo quadratura e scadenze), `off`. Serve un piano che include la fiscalità.
+1. **Modo di lavoro.** `get_tax_filing` dice se la pratica esiste. Se no, o se la fiscalità è disattivata, chiedi all'utente chi trasmette le CU all'Agenzia e imposta `set_tax_filings_mode`: `self` (l'amministratore), `accountant` (il commercialista o un altro intermediario; preparazione, congelamento, PDF e consegna ai fornitori restano comunque in Stabilio), `off`. Serve un piano che include la fiscalità.
 2. **Creare e precompilare.** `refresh_tax_filing` con l'anno d'imposta: crea la pratica se manca e precompila le CU. Si ripete ogni volta che cambiano pagamenti o spese: aggiorna le bozze; le CU congelate non cambiano e le differenze compaiono nella risposta.
 3. **Leggere il quadro.** `get_tax_filing`: CU in bozza, pronte, congelate da consegnare e consegnate, anomalie, scadenze (consegna ai percipienti 16 marzo; trasmissione per causale) e quadratura con il riepilogo annuale. `get_tax_filing` elenca anche le CU (filtro `status`); `get_tax_certificate` per il dettaglio di una.
 4. **Anomalie.** Per ognuna spiega il messaggio all'utente e risolvi:
@@ -26,7 +26,7 @@ Il condominio, come sostituto d'imposta, rilascia ogni anno una CU a ciascun for
 
 - Causali fuori perimetro (es. locazioni brevi) e voci escluse come `out_of_scope`: Stabilio non le prepara.
 - Dubbi sulle "altre somme non soggette" (codice 22): vanno verificate sulla fattura; nel dubbio non indovinare.
-- Pratica in modo `accountant`, correzioni su CU già trasmesse, trasmissione all'Agenzia e Modello 770.
+- Trasmissione delle CU di una pratica in modo `accountant`, correzioni su CU già trasmesse, trasmissione all'Agenzia e Modello 770.
 
 ## Regole
 
