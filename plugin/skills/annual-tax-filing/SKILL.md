@@ -1,6 +1,6 @@
 ---
 name: annual-tax-filing
-description: Prepara in Stabilio la pratica fiscale annuale del condominio - Certificazioni Uniche (CU) dei fornitori con ritenuta d'acconto - dalla creazione alla consegna e al file telematico per l'Agenzia, passando per anomalie, stime da confermare, congelamento dei PDF, esiti, scarti, sostituzioni e annullamenti. Usala per "prepara le CU 2026", "quali CU mancano?", "congela e consegna le certificazioni", "genera il file delle CU da inviare", "registra l'esito della trasmissione", "perché le ritenute non tornano con il riepilogo annuale?".
+description: Prepara in Stabilio la pratica fiscale annuale del condominio - Certificazioni Uniche (CU) dei fornitori con ritenuta d'acconto - dalla creazione alla consegna e al file telematico per l'Agenzia, passando per anomalie, stime da confermare, congelamento dei PDF, esiti, scarti, sostituzioni e annullamenti - e il versamento delle ritenute con le deleghe F24 e il fascicolo della ritenuta. Usala per "prepara le CU 2026", "quali CU mancano?", "congela e consegna le certificazioni", "genera il file delle CU da inviare", "registra l'esito della trasmissione", "perché le ritenute non tornano con il riepilogo annuale?", "quali ritenute devo versare con l'F24?", "prepara la delega F24", "registra il versamento dell'F24", "prepara il fascicolo della ritenuta".
 ---
 
 # Pratica fiscale annuale (CU dei fornitori)
@@ -22,6 +22,23 @@ Il condominio, come sostituto d'imposta, rilascia ogni anno una CU a ciascun for
 6. **Congelare.** Per ogni CU pronta, dopo il via libera dell'utente, `finalize_tax_certificate` con `confirm: true` (o `freeze_ready_tax_certificates` per tutte le pronte, mostrando prima l'elenco; le rifiutate tornano col motivo): crea una revisione immutabile e il PDF, e restituisce un link di download valido 1 ora (per uno nuovo, `get_tax_certificate`). Una modifica successiva genera una revisione nuova da congelare e riconsegnare.
    Una CU congelata che resta senza compensi (pagamento stornato, causale o fornitore cambiati) diventa "da annullare": non va consegnata: si annulla con `cancel_tax_certificate` (vedi "Trasmissione").
 7. **Consegnare.** Quando l'utente ha consegnato il PDF al fornitore (a mano, email, PEC o posta), `record_tax_certificate_delivery` con la data e il canale, dopo conferma. Il PDF si scarica dalla pagina della pratica nella web app o dal link temporaneo di `get_tax_certificate`, da dare all'utente.
+
+## Versamenti delle ritenute (deleghe F24)
+
+Il condominio versa le ritenute con F24 entro il 16 del mese successivo al pagamento del fornitore (con soglie e cumuli che calcola Stabilio). Stabilio prepara la delega e registra il versamento già fatto: **non paga e non trasmette l'F24**. Lo versa l'utente fuori da Stabilio (home banking o intermediario).
+
+1. **Leggere il debito.** `list_f24_payments` (con `year` per l'anno del pagamento al fornitore; se omesso, quello in corso): quote per mese con codice tributo, scadenza, dovuto, versato e residuo; deleghe con saldo; quote aperte di anni precedenti, a parte; voci da verificare (senza scadenza), fuori dai totali. Il debito si riallinea alla contabilità a ogni lettura.
+2. **Sistemare ciò che blocca.** Una quota senza codice tributo è un 4% di cui manca l'imposta del fornitore: `set_supplier_income_tax` con `contact_id` (lo mostra `list_f24_payments`) e `income_tax` `irpef` o `ires`; una persona fisica è sempre IRPEF. Una voce senza tipo si classifica con `update_withholding`.
+3. **Se la scadenza è passata, chiedi prima all'utente se l'F24 è già stato pagato.** Se sì, va solo registrato: prepara la delega e confermala (passo 6). Se no, il versamento va fatto con ravvedimento: sanzione e interessi si aggiungono prima di confermare (passo 5).
+4. **Preparare.** `prepare_f24_payments` (tutto, oppure `due_date` o `withholding_ids`): crea le deleghe stimate, una per ritenuta e scadenza o una per scadenza secondo `f24_grouping` di `set_tax_filings_mode`. Risponde anche con le voci rimaste fuori e il motivo: risolvilo e ripeti. Controlla le righe con `get_f24_payment`, che mostra anche le uscite bancarie che potrebbero provare il versamento.
+5. **Modificare (ravvedimento).** `update_f24_payment` su una delega stimata: `lines` sostituisce tutte le righe, quindi ripassa anche quelle da tenere con il loro `id`. Gli interessi vanno in `interest` sulla riga del tributo; la sanzione è una riga a parte con `penalty_for_position` (la posizione, da zero, della riga del tributo nello stesso elenco). Il codice della sanzione è 8947 per il tributo 1001 e 8948 per il 1040; per 1019 e 1020 **non è preimpostato: chiedilo al consulente** e indicalo in `tax_code`. Importi di sanzione e interessi non li calcola né li propone Stabilio: li dà l'utente o il consulente. Una delega confermata non si modifica.
+6. **Registrare il versamento.** Solo dopo che l'utente ha versato l'F24 e ha **confermato esplicitamente** il saldo che gli hai mostrato: `confirm_f24_payment` con `paid_on`, `expected_balance_cents` (il saldo mostrato all'utente, da `get_f24_payment` o `list_f24_payments`, mai riletto al momento della conferma), `evidence` (`bank_transaction` con `bank_transaction_id` di un'uscita dello stesso importo esatto; `receipt`, con la quietanza già caricata: `get_tax_receipt_upload_info` con `f24_payment_id`; oppure `declaration`) e `confirm: true`. Senza `confirm: true` mostra solo il riepilogo. Una delega a saldo zero si conferma solo con quietanza o dichiarazione.
+   - **Se il server risponde 409** («importi cambiati»), la conferma non è avvenuta: rileggi la delega con `get_f24_payment`, mostra all'utente le righe e il nuovo saldo, fatti confermare di nuovo e ripeti con il nuovo `expected_balance_cents`.
+   - Un'anomalia `overallocated` («la delega non corrisponde più alla contabilità») non significa «versato più del dovuto»: rileggi la delega e le quote, poi decidi con l'utente.
+7. **Correggere.** Una delega confermata si elimina con `delete_f24_payment` (`confirm: true`, chiedi sempre conferma): cancella anche la registrazione del versamento e la quietanza caricata, e le ritenute tornano da versare. Poi si prepara una delega nuova.
+8. **Fascicolo.** `get_withholding_dossier` con `withholding_id` (da `list_withholdings`): fattura, pagamenti al fornitore, quote, deleghe con prove, elenco completo di ciò che manca e link temporanei (1 ora) al PDF e allo ZIP con gli allegati. Serve per dimostrare il versamento, per esempio rispondendo a una cartella. Mostra all'utente anche la scadenza dei link.
+
+Le deleghe F24 e il debito delle ritenute compaiono anche in `get_priority_items` (da preparare, in scadenza, scadute, senza prova del versamento, in ritardo senza sanzione).
 
 ## Trasmissione
 
@@ -46,6 +63,7 @@ Una CU scartata con compensi resta fra le priorità finché non è reinviata e a
 
 - Causali fuori perimetro (es. locazioni brevi) e voci escluse come `out_of_scope`: Stabilio non le prepara.
 - Dubbi sulle "altre somme non soggette" (codice 22): vanno verificate sulla fattura; nel dubbio non indovinare.
+- Codice tributo della sanzione per 1019 e 1020, importi di sanzione e interessi del ravvedimento.
 - Invio vero e proprio all'Agenzia (Desktop Telematico, Entratel o Fisconline), esiti poco chiari della ricevuta e Modello 770. In modo `accountant` il file lo consegna l'utente al commercialista, che lo invia.
 
 ## Regole
@@ -53,4 +71,5 @@ Una CU scartata con compensi resta fra le priorità finché non è reinviata e a
 - **Prima di cominciare, leggi la guida.** Le descrizioni dei tool sono brevi: regole complete e conferme richieste sono nella guida del server. Chiama `get_guide` con topic `"ritenute"` e, per un singolo tool, `get_guide` con `tool`.
 - **Cassa, non competenza.** Le CU contano i compensi pagati nell'anno d'imposta; `get_withholding_annual_summary` conta per anno della spesa. Se i due totali differiscono, la quadratura di `get_tax_filing` spiega la differenza (spese di altri anni, pagamenti dopo fine anno, voci escluse).
 - **Forfettari e minimi.** Chi è in regime forfettario o dei minimi non subisce ritenuta: finisce fra le voci escluse con il motivo, non è un errore.
+- Registrare un versamento F24 (con il saldo mostrato all'utente) ed eliminare una delega richiedono sempre la conferma esplicita dell'utente; Stabilio non versa mai l'F24.
 - Congelare, generare una fornitura, registrare invii, esiti e consegne, annullare ed eliminare richiedono sempre la conferma esplicita dell'utente: non farlo "in blocco" senza mostrare l'elenco delle CU coinvolte.
