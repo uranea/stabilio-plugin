@@ -20,6 +20,7 @@ Il condominio, come sostituto d'imposta, rilascia ogni anno una CU a ciascun for
    - anomalie bloccanti della pratica (es. codice fiscale del firmatario mancante): finché ci sono, nessuna CU si congela, nemmeno quelle pronte. Non proporre il congelamento: risolvi prima e rifai `refresh_tax_filing`.
 5. **Stime.** Gli importi stimati (non ricavati da fattura o pagamento) vanno mostrati all'utente e poi confermati con `update_tax_certificate` e `confirm_estimates`, o corretti riga per riga (`lines`, ogni riga indicata con il suo `subject`, es. `withholding:<uuid>`, come lo mostra `get_tax_certificate`).
 6. **Congelare.** Per ogni CU pronta, dopo il via libera dell'utente, `finalize_tax_certificate` con `confirm: true` (o `freeze_ready_tax_certificates` per tutte le pronte, mostrando prima l'elenco; le rifiutate tornano col motivo): crea una revisione immutabile e il PDF, e restituisce un link di download valido 1 ora (per uno nuovo, `get_tax_certificate`). Una modifica successiva genera una revisione nuova da congelare e riconsegnare.
+   Se il modello dell'anno è ancora in bozza (lo dice `get_tax_filing`), le CU si congelano solo per controllarle: non si consegnano e non si trasmettono ("in attesa del modello definitivo"). Quando esce il modello definitivo diventano "da rifare": `refresh_tax_filing` le riapre in bozza, poi si congelano di nuovo.
    Una CU congelata che resta senza compensi (pagamento stornato, causale o fornitore cambiati) diventa "da annullare": non va consegnata: si annulla con `cancel_tax_certificate` (vedi "Trasmissione").
 7. **Consegnare.** Quando l'utente ha consegnato il PDF al fornitore (a mano, email, PEC o posta), `record_tax_certificate_delivery` con la data e il canale, dopo conferma. Il PDF si scarica dalla pagina della pratica nella web app o dal link temporaneo di `get_tax_certificate`, da dare all'utente.
 
@@ -65,7 +66,7 @@ Una CU scartata con compensi resta fra le priorità finché non è reinviata e a
 ## Quando rimandare al commercialista
 
 - Causali fuori perimetro (es. locazioni brevi) e voci escluse come `out_of_scope`: Stabilio non le prepara.
-- Dubbi sulle "altre somme non soggette" (codice 22): vanno verificate sulla fattura; nel dubbio non indovinare.
+- Dubbi sulle "altre somme non soggette" a ritenuta: vanno verificate sulla fattura; nel dubbio non indovinare. Fino al 2025 vanno in CU con il codice 22. Dal 2026 (CU 2027) restano fuori se non sono reddito (bollo, spese anticipate); se una parte è un compenso senza ritenuta, dopo conferma indicala con `update_tax_certificate` (`income_without_withholding` nella riga del compenso, in euro).
 - Codice tributo della sanzione per 1019 e 1020, importi di sanzione e interessi del ravvedimento.
 - Invio vero e proprio all'Agenzia (Desktop Telematico, Entratel o Fisconline), esiti poco chiari della ricevuta e Modello 770. In modo `accountant` il file lo consegna l'utente al commercialista, che lo invia.
 
