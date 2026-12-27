@@ -9,6 +9,8 @@ description: Prepara e approva il preventivo di un condominio con Stabilio e ges
 
 In Stabilio una gestione si chiama preventivo: ordinario (uno per esercizio) o straordinario (lavori, collegato all'ordinario). Approvando un preventivo si genera il piano rate di tutte le unità.
 
+Se è disponibile `render_dynamic_ui` e serve una vista interattiva, segui la skill `interactive-views`. Per simulare variazioni di spesa usa `budget_scenario` con importi in centesimi. La simulazione non modifica il preventivo. Altrimenti prosegui in chat.
+
 ## Preparare il preventivo
 
 1. **Base di partenza.** Di solito conviene `create_preventivo` con `from_chart_of_accounts: true`: una voce per ogni voce attiva del piano dei conti, con criterio di ripartizione e importo dell'anno prima. Le voci senza importo restano "da compilare".

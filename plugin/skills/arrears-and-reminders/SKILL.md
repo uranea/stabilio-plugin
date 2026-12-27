@@ -9,6 +9,8 @@ description: Gestisce i condòmini morosi in Stabilio - chi è in ritardo con le
 
 Stabilio apre da solo una pratica di morosità quando le rate restano scadute, e manda in automatico i promemoria secondo l'escalation configurata. Questa skill serve per le azioni manuali e per decidere se gli invii automatici restano attivi.
 
+Se è disponibile `render_dynamic_ui` e serve una vista interattiva, segui la skill `interactive-views`. Per esaminare le rate scadute usa una tabella filtrabile. Una selezione non autorizza invii. Altrimenti prosegui in chat.
+
 ## Vedere la situazione
 
 - Morosi di un condominio: `list_delinquent_tenants`. Una voce per persona, con contatti, totale dovuto e tutte le sue rate scadute, anche su più unità.

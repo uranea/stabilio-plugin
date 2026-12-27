@@ -9,6 +9,8 @@ description: Organizza un'assemblea condominiale con Stabilio dall'inizio alla f
 
 Il ciclo di vita di un'assemblea è: bozza → convocata → svolta (oppure annullata).
 
+Se è disponibile `render_dynamic_ui` e serve una vista interattiva, segui la skill `interactive-views`. Per visualizzare il quorum usa `progress` con i totali del server. Per una bozza usa `editable_table` solo se la guida lo prevede e il registro ha una versione. Altrimenti prosegui in chat.
+
 ## 1. Preparazione e convocazione
 
 1. `create_assemblea` con date di prima e seconda convocazione, luogo e ordine del giorno.

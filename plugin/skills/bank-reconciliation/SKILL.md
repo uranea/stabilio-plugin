@@ -9,6 +9,8 @@ description: Riconcilia l'estratto conto del condominio in Stabilio - abbina ogn
 
 Ogni movimento del conto corrente del condominio deve avere un riscontro: un versamento delle rate, una spesa, oppure un movimento di cassa (giroconto, entrata varia, anticipo o restituzione all'amministratore, restituzione di quote di un fondo), oppure un rimborso a un condomino. Finché ci sono movimenti senza riscontro, il saldo calcolato da Stabilio non quadra con la banca.
 
+Se è disponibile `render_dynamic_ui` e serve una vista interattiva, segui la skill `interactive-views`. Per confrontare i movimenti usa una tabella filtrabile. Una selezione non autorizza abbinamenti. Altrimenti prosegui in chat.
+
 ## Flusso
 
 1. **Movimenti aggiornati.** Se il conto è collegato in open banking (`get_bank_connection`), `sync_bank_account` importa subito i movimenti nuovi. La banca consente circa quattro letture al giorno: oltre il limite va riprovato più tardi.

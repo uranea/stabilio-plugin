@@ -9,6 +9,8 @@ description: Chiude l'esercizio di un condominio in Stabilio - controlli di chiu
 
 Chiudere una gestione ordinaria rende definitivo il consuntivo: i conguagli di ogni condomino passano all'esercizio successivo come saldi di apertura e si salva la fotografia della situazione patrimoniale. Va fatto dopo la fine dell'esercizio e con i conti in ordine.
 
+Se è disponibile `render_dynamic_ui` e serve una vista interattiva, segui la skill `interactive-views`. Per confrontare preventivo e consuntivo usa grafici e tabelle con i valori del server. La vista non chiude l’esercizio. Altrimenti prosegui in chat.
+
 ## Flusso
 
 1. **Controlli.** `get_closing_check` elenca cosa blocca la chiusura (✗), cosa va confermato con una motivazione (!) e cosa fare per ciascun punto. Mostralo all'utente così com'è e risolvi un punto alla volta.
