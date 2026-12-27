@@ -20,7 +20,7 @@ Il ciclo di vita di un'assemblea è: bozza → convocata → svolta (oppure annu
 
 ## 2. Il giorno dell'assemblea
 
-1. **Presenze.** `set_assemblea_attendance`, unità per unità: in persona, per delega (serve il nome del delegato) o assente. Indica anche presidente, segretario e in quale convocazione si è tenuta.
+1. **Presenze.** `set_assemblea_attendance`, unità per unità: in persona, per delega (serve il nome del delegato) o assente. Indica anche presidente, segretario e in quale convocazione si è tenuta. Per una bozza interattiva conserva la `register_version` letta con `get_assemblea_register`. Verifica i dati iniziali e chiedi conferma esplicita in chat prima di passare la stessa versione come `expected_version`. Se manca o cambia, oppure il server segnala un conflitto, rileggi il registro e chiedi una nuova conferma. Non salvare mai una demo.
 2. **Quorum.** `get_assemblea_register` restituisce il registro con il quorum costitutivo (art. 1136 c.c.) e gli avvisi sulle deleghe (art. 67 disp. att. c.c.). Se il quorum non c'è, l'assemblea non può deliberare: dillo chiaramente.
 3. **Votazioni.** `record_assemblea_votes` per ogni punto all'ordine del giorno. Con `default_vote` si assegna un voto a tutti i presenti non elencati, per esempio "tutti favorevoli tranne…". Il tool restituisce l'esito secondo la maggioranza di legge.
 
