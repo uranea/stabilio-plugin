@@ -17,6 +17,7 @@ Il plugin di Stabilio porta nel tuo assistente AI il lavoro quotidiano dell'ammi
 | `bank-reconciliation` | Abbinare i movimenti bancari a rate e spese, quadratura con la banca |
 | `arrears-and-reminders` | Morosi, solleciti via email o PEC, piani di rientro |
 | `assemblies` | Convocazione, presenze e quorum, votazioni, verbale |
+| `annual-tax-filing` | Pratica fiscale annuale: CU dei fornitori, anomalie, congelamento e consegna |
 | `year-end-closing` | Controlli di chiusura, consuntivo, conguagli, archiviazione |
 | `interactive-views` | Cruscotti, tabelle filtrabili, simulazioni e bozze nei client MCP Apps quando il server abilita i widget |
 
