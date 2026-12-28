@@ -1,9 +1,9 @@
 ---
 name: annual-tax-filing
-description: Prepara in Stabilio la pratica fiscale annuale del condominio - Certificazioni Uniche (CU) dei fornitori con ritenuta d'acconto - dalla creazione alla consegna e al file telematico per l'Agenzia, passando per anomalie, stime da confermare, congelamento dei PDF, esiti, scarti, sostituzioni e annullamenti - e il versamento delle ritenute con le deleghe F24 e il fascicolo della ritenuta. Usala per "prepara le CU 2026", "quali CU mancano?", "congela e consegna le certificazioni", "genera il file delle CU da inviare", "registra l'esito della trasmissione", "perché le ritenute non tornano con il riepilogo annuale?", "quali ritenute devo versare con l'F24?", "prepara la delega F24", "registra il versamento dell'F24", "prepara il fascicolo della ritenuta".
+description: Prepara in Stabilio la pratica fiscale annuale del condominio - Certificazioni Uniche (CU) dei fornitori con ritenuta d'acconto - dalla creazione alla consegna e al file telematico per l'Agenzia, passando per anomalie, stime da confermare, congelamento dei PDF, esiti, scarti, sostituzioni e annullamenti - il versamento delle ritenute con le deleghe F24, il fascicolo della ritenuta e il 770 dei fornitori. Usala per "prepara le CU 2026", "quali CU mancano?", "congela e consegna le certificazioni", "genera il file delle CU da inviare", "registra l'esito della trasmissione", "perché le ritenute non tornano con il riepilogo annuale?", "quali ritenute devo versare con l'F24?", "prepara la delega F24", "registra il versamento dell'F24", "prepara il fascicolo della ritenuta", "prepara il 770", "cosa manca per il 770?".
 ---
 
-# Pratica fiscale annuale (CU dei fornitori)
+# Pratica fiscale annuale (CU dei fornitori, F24 e 770)
 
 > Serve il connettore Stabilio. Se i suoi tool non sono disponibili, segui la sezione "Se il connettore non è collegato" della skill `getting-started`.
 
@@ -65,12 +65,26 @@ Il file telematico (formato CUR) si genera solo per anni d'imposta di cui Stabil
 
 Una CU scartata con compensi resta fra le priorità, con la scadenza, finché non è registrato l'invio del nuovo file. Se la fiscalità è disattivata o il piano è sceso, restano consentiti lettura, download, registrazione di invii ed esiti, ma non la generazione.
 
+## 770 dei fornitori
+
+Il 770 dichiara le ritenute dell'anno e come sono state versate; si presenta entro il 31 ottobre dell'anno dopo (la data esatta è nella risposta). Stabilio lo ricava dalle deleghe F24 confermate. Il file si genera solo per gli anni di cui l'Agenzia ha pubblicato il tracciato: oggi l'anno d'imposta 2025. Per gli altri il prospetto si può comunque preparare.
+
+1. **Leggi il prospetto.** `get_tax_return_770` con `year` (anno d'imposta): prima le cose da sistemare, ciascuna con il tool che la risolve, poi il confronto con le CU e i righi.
+2. **Fai le domande che servono.** Le risposte si salvano con `update_tax_return_770`: dipendenti nell'anno, credito dal 770 precedente, comune e provincia di nascita di chi firma e, se richiesti, uso dell'eccedenza e periodo dei versamenti sotto soglia (questo lo decide il professionista). Non presumerle mai, nemmeno se la risposta sembra ovvia.
+3. **Ritenute non versate.** Prima chiedi se l'F24 è stato pagato: se sì, si registra la delega. Solo se l'utente conferma che non è stato versato, dopo aver visto l'importo, manda `unpaid_fingerprint` con `confirm: true`.
+4. **Versamenti senza spiegazione.** Di solito manca l'attribuzione a una ritenuta. Solo se l'utente conferma di aver versato di più usa `declare_tax_return_770_excess` (`confirm: true`): diventa un credito dichiarato all'Agenzia.
+5. **Ritenute senza F24** (storico Danea o segnate versate): `save_tax_return_770_row` con mese del pagamento al fornitore, codice, importo e data del versamento, presi dalla quietanza. Si toglie con `delete_tax_return_770_row` (`confirm: true`).
+6. **Genera.** Mostra all'utente il prospetto finale e, dopo la sua conferma, `generate_tax_return_770` con `expected_version` di quel prospetto e `confirm: true`. Con un 409 rileggi il prospetto e mostralo di nuovo. L'utente controlla e invia il file con il software dell'Agenzia, o lo passa all'intermediario.
+7. **Invio ed esito** come per le CU: `record_tax_submission_sent`, `get_tax_receipt_upload_info`, poi `record_tax_submission_outcome` con `result: "accepted"` e `accepted_progressive` letto dalla ricevuta, oppure `file_rejected` con `reason` e `rejection_notice_on`.
+8. **Correzioni.** Se dopo l'accoglimento i dati cambiano, il prospetto lo segnala: il file successivo è una correttiva o un'integrativa, e lo decide Stabilio.
+
 ## Quando rimandare al commercialista
 
 - Causali fuori perimetro (es. locazioni brevi) e voci escluse come `out_of_scope`: Stabilio non le prepara.
 - Dubbi sulle "altre somme non soggette" a ritenuta: vanno verificate sulla fattura; nel dubbio non indovinare. Fino al 2025 vanno in CU con il codice 22. Dal 2026 (CU 2027) restano fuori se non sono reddito (bollo, spese anticipate); se una parte è un compenso senza ritenuta, dopo conferma indicala con `update_tax_certificate` (`income_without_withholding` nella riga del compenso, in euro).
 - Codice tributo della sanzione per 1019 e 1020, importi di sanzione e interessi del ravvedimento.
-- Invio vero e proprio all'Agenzia (Desktop Telematico, Entratel o Fisconline), esiti poco chiari della ricevuta e Modello 770. In modo `accountant` il file lo consegna l'utente al commercialista, che lo invia.
+- Invio vero e proprio all'Agenzia (Desktop Telematico, Entratel o Fisconline), esiti poco chiari della ricevuta. In modo `accountant` il file lo consegna l'utente al commercialista, che lo invia.
+- 770: dipendenti, crediti usati in F24 o riportati dall'anno prima, integrativa che fa nascere un credito, dichiarazione da annullare, periodo da indicare per gli appalti sotto soglia.
 
 ## Regole
 
