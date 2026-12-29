@@ -28,6 +28,8 @@ Il condominio, come sostituto d'imposta, rilascia ogni anno una CU a ciascun for
 
 Il condominio versa le ritenute con F24 entro il 16 del mese successivo al pagamento del fornitore (con soglie e cumuli che calcola Stabilio). Stabilio prepara la delega e registra il versamento già fatto: **non paga e non trasmette l'F24**. Lo versa l'utente fuori da Stabilio (home banking o intermediario).
 
+Per controllare le ritenute di una gestione usa `list_withholdings` con `building_id` e `budget_id`. Mostra separatamente gli importi residui per scadenza, anche quando cadono in anni diversi. Considera scadute soltanto le quote indicate come tali. Se manca la scadenza, verifica il pagamento al fornitore e il tipo di ritenuta prima di trarre conclusioni.
+
 1. **Leggere il debito.** `list_f24_payments` (con `year` per l'anno del pagamento al fornitore; se omesso, quello in corso): quote per mese con codice tributo, scadenza, dovuto, versato e residuo; deleghe con saldo; quote aperte di anni precedenti, a parte; voci da verificare (senza scadenza), fuori dai totali. Il debito si riallinea alla contabilità a ogni lettura.
 2. **Sistemare ciò che blocca.** Una quota senza codice tributo è un 4% di cui manca l'imposta del fornitore: `set_supplier_income_tax` con `contact_id` (lo mostra `list_f24_payments`) e `income_tax` `irpef` o `ires`; una persona fisica è sempre IRPEF. Una voce senza tipo si classifica con `update_withholding`.
 3. **Se la scadenza è passata, chiedi prima all'utente se l'F24 è già stato pagato.** Se sì, va solo registrato: prepara la delega e confermala (passo 6). Se no, il versamento va fatto con ravvedimento: sanzione e interessi si aggiungono prima di confermare (passo 5).
