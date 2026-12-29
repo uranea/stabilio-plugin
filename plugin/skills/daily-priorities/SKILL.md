@@ -7,6 +7,8 @@ description: Prepara il quadro della giornata di un amministratore di condominio
 
 > Serve il connettore Stabilio. Se i suoi tool non sono disponibili, segui la sezione "Se il connettore non è collegato" della skill `getting-started`.
 
+Se è disponibile `render_dynamic_ui` e serve una vista interattiva, segui la skill `interactive-views`. Per un cruscotto filtrabile conserva i due gruppi di priorità e gli avvisi. Altrimenti prosegui in chat.
+
 ## Flusso
 
 1. **Lista unica.** Parti sempre da `get_priority_items`. Copre tutti i condomini gestiti: casi in arrivo, avvisi, obblighi in scadenza, suggerimenti urgenti, import da confermare e spazio dei file quasi esaurito. Divide le voci in "da fare ora" (scadute o senza scadenza) e "prossimamente" (entro 30 giorni).
