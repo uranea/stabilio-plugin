@@ -1,6 +1,6 @@
 ---
 name: getting-started
-description: Configura Stabilio da zero per un amministratore di condominio nuovo, un passo alla volta - profilo, primo condominio, unità dal Catasto o da una tabella millesimale, condòmini e primo preventivo. Usala quando l'utente è nuovo, non ha ancora condomini, chiede "da dove comincio?" o vuole caricare un nuovo condominio.
+description: Configura Stabilio da zero per un amministratore di condominio nuovo, un passo alla volta - profilo, primo condominio, unità dal Catasto o da una tabella millesimale, condòmini, registro di anagrafe condominiale e primo preventivo. Usala quando l'utente è nuovo, non ha ancora condomini, chiede "da dove comincio?", vuole caricare un nuovo condominio o chiede il registro di anagrafe condominiale.
 ---
 
 # Primi passi con Stabilio
@@ -24,6 +24,7 @@ Quando il connettore è collegato, riparti dal primo passo qui sotto.
 
    Il Catasto non conosce i millesimi: chiedili all'utente o ricavali dalla tabella millesimale che fornisce. Prima di `create_apartments` mostra sempre l'elenco completo (unità, proprietari, millesimi) e aspetta la conferma.
 5. **Condòmini.** I proprietari si creano insieme alle unità. Gli inquilini si aggiungono con `add_apartment_tenant` (cerca prima la persona con `search_users`, se non esiste usa `create_and_assign_user`). Creare o collegare una persona non le manda nessuna email: l'invito all'app parte solo con `invite_user`, da usare dopo averlo chiesto all'amministratore.
+   Per il registro di anagrafe condominiale (art. 1130, n. 6 c.c.) chiama `get_condominium_registry`: in testa elenca i dati obbligatori mancanti. Chiedili all'utente, senza inventarli, e completali con `update_building` (codice fiscale del condominio), `update_apartment` (foglio, particella, subalterno: passa anche i valori attuali dell'unità, perché i campi facoltativi omessi si cancellano, tranne foglio e particella) e `update_building_user` (codice fiscale e indirizzo). Il codice fiscale e la sede dello studio si completano nelle impostazioni dell'app. Per la stampa usa `export_building_data` con `page=condominium-registry`.
 6. **Primo preventivo.** Prosegui con la skill `budget-and-fees`.
 
 ## Regole
